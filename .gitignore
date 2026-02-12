@@ -1,0 +1,44 @@
+# Build and user files
+**/bin/
+**/obj/
+*.log
+*.user
+*.suo
+*.userosscache
+*.vs/
+.vscode/
+*.cache
+*.DS_Store
+Thumbs.db
+
+# Database files and runtime stores
+*.db
+*.db-shm
+*.db-wal
+GlamourGlow/wwwroot/images/profiles/
+
+# NuGet and package artifacts
+*.nupkg
+packages/
+
+# Visual Studio files
+*.vcxproj.user
+*.csproj.user
+*.suo
+*.pdb
+*.pch
+*.cache
+
+# ASP.NET Core tooling
+project.lock.json
+project.fragment.lock.json
+
+# Published output
+publish/
+
+# Other
+*.tmp
+*.temp
+
+# Virtual environment
+.venv/

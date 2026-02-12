@@ -1,0 +1,99 @@
+@model List<GlamourGlow.Models.WishlistItem>
+@{
+    ViewData["Title"] = "My Wishlist";
+    ViewData["ActivePage"] = "";
+}
+
+@if (TempData["WishlistError"] != null)
+{
+  <div style="background:#fee2e2;color:#991b1b;padding:16px 24px;margin:0;font-weight:600;text-align:center;">
+    @TempData["WishlistError"]
+  </div>
+}
+
+  <!-- ─── Page Hero ─── -->
+  <section class="page-hero">
+    <h1>My Wishlist ♡</h1>
+    <p>Your saved favorites — ready to be added to your bag whenever you're ready!</p>
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">›</span>
+      <span>Wishlist</span>
+    </div>
+  </section>
+
+  <!-- ─── Wishlist Content (from DB) ─── -->
+  <section class="section" style="background: var(--white);">
+    <div class="container">
+      @if (!Model.Any())
+      {
+        <div style="text-align: center; padding: 60px 0;">
+          <h2>Your wishlist is empty ♡</h2>
+          <p>Browse our shop and save your favorite products!</p>
+          <a href="/Home/Shop" class="btn btn-primary" style="margin-top: 16px;">Start Shopping 🛍️</a>
+        </div>
+      }
+      else
+      {
+        <div class="wishlist-toolbar">
+          <span class="results-count">You have <strong>@Model.Count</strong> items in your wishlist</span>
+        </div>
+
+        <div class="products-grid">
+          @foreach (var item in Model)
+          {
+            var product = item.Product!;
+            <div class="product-card">
+              <div class="product-image">
+                @if (product.IsBestseller)
+                {
+                  <span class="product-badge badge-bestseller">Bestseller</span>
+                }
+                else if (product.IsNew)
+                {
+                  <span class="product-badge badge-new">New</span>
+                }
+                else if (product.IsLimited)
+                {
+                  <span class="product-badge badge-limited">Limited</span>
+                }
+                else if (product.SalePercentage > 0)
+                {
+                  <span class="product-badge badge-sale">-@(product.SalePercentage)%</span>
+                }
+                <form asp-action="RemoveFromWishlist" method="post" style="display:inline;">
+                  @Html.AntiForgeryToken()
+                  <input type="hidden" name="productSlug" value="@product.Slug" />
+                  <button type="submit" class="product-wishlist" style="opacity:1; background:var(--pink-500); color: var(--white);">♥</button>
+                </form>
+                <span class="product-emoji">@product.Emoji</span>
+              </div>
+              <div class="product-info">
+                <span class="product-brand">@product.Brand</span>
+                <h3 class="product-name"><a asp-action="Product" asp-route-slug="@product.Slug">@product.Name</a></h3>
+                <div class="product-rating">
+                  <span class="stars">@(new string('★', (int)Math.Round(product.Rating)))@(product.Rating < 5 ? new string('☆', 5 - (int)Math.Round(product.Rating)) : "")</span>
+                  <span class="rating-count">(@product.ReviewCount.ToString("N0"))</span>
+                </div>
+                <div class="product-price">
+                    <span class="price-current">$@((product.DiscountPrice ?? product.Price).ToString("F2"))</span>
+                  @if (product.DiscountPrice.HasValue)
+                  {
+                      <span class="price-original">$@product.Price.ToString("F2")</span>
+                  }
+                </div>
+              </div>
+              <div class="product-actions">
+                <form asp-action="AddToCart" method="post" style="display:inline;">
+                  @Html.AntiForgeryToken()
+                  <input type="hidden" name="productSlug" value="@product.Slug" />
+                  <input type="hidden" name="quantity" value="1" />
+                  <button type="submit" class="btn btn-primary btn-sm">Add to Bag 🛍️</button>
+                </form>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </section>

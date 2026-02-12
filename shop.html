@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — Glamour Glow 🛍️</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💄</text></svg>" />
+</head>
+<body>
+
+  <!-- ─── Announcement Bar ─── -->
+  <div class="announcement-bar">
+    🎀 FREE SHIPPING on orders over $50 <span>|</span> 💝 Use code <strong>GLOW20</strong> for 20% off your first order! <span>|</span> ✨ New arrivals just dropped!
+  </div>
+
+  <!-- ─── Header ─── -->
+  <header class="header">
+    <nav class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">💄</span> Glamour Glow
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html" class="active">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button title="Search">🔍</button>
+        <a href="wishlist.html" title="Wishlist">♡</a>
+        <a href="cart.html" title="Cart" style="position:relative;">
+          🛒 <span class="cart-count">3</span>
+        </a>
+        <div class="user-menu">
+          <a href="profile.html" class="user-info" title="My Profile">
+            <span class="user-avatar-sm">👤</span>
+            <span class="user-details">
+              <span class="user-name">Daria Giotina</span>
+              <span class="user-email">giotina.daria@gmail.com</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ─── Page Hero ─── -->
+  <section class="page-hero">
+    <h1>Shop All Products 🛍️</h1>
+    <p>Discover your next beauty obsession from our curated collection.</p>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">›</span>
+      <span>Shop</span>
+    </div>
+  </section>
+
+  <!-- ─── Shop Layout ─── -->
+  <div class="shop-layout">
+
+    <!-- Sidebar Filters -->
+    <aside class="shop-sidebar">
+      <div class="filter-section">
+        <h3>🏷️ Category</h3>
+        <label class="filter-option">
+          <input type="checkbox" checked /> Lips
+          <span class="count">120</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" /> Eyes
+          <span class="count">95</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" /> Face
+          <span class="count">80</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" /> Skincare
+          <span class="count">110</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" /> Tools &amp; Brushes
+          <span class="count">45</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" /> Sets &amp; Gifts
+          <span class="count">30</span>
+        </label>
+      </div>
+
+      <div class="filter-section">
+        <h3>💰 Price Range</h3>
+        <div class="price-range">
+          <input type="text" placeholder="$0" />
+          <span>to</span>
+          <input type="text" placeholder="$100" />
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h3>🎨 Shade</h3>
+        <div class="color-swatches">
+          <div class="color-swatch active" style="background:#f4a0b5;" title="Pink"></div>
+          <div class="color-swatch" style="background:#c0392b;" title="Red"></div>
+          <div class="color-swatch" style="background:#e74c8e;" title="Berry"></div>
+          <div class="color-swatch" style="background:#d4a574;" title="Nude"></div>
+          <div class="color-swatch" style="background:#8e354a;" title="Plum"></div>
+          <div class="color-swatch" style="background:#e6b8af;" title="Peach"></div>
+          <div class="color-swatch" style="background:#b76e79;" title="Rose"></div>
+          <div class="color-swatch" style="background:#ff6b6b;" title="Coral"></div>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h3>⭐ Rating</h3>
+        <label class="filter-option">
+          <input type="checkbox" /> ★★★★★ &amp; up
+          <span class="count">180</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" /> ★★★★☆ &amp; up
+          <span class="count">320</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" /> ★★★☆☆ &amp; up
+          <span class="count">410</span>
+        </label>
+      </div>
+
+      <div class="filter-section">
+        <h3>🌿 Features</h3>
+        <label class="filter-option">
+          <input type="checkbox" /> Cruelty-Free
+          <span class="count">380</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" /> Vegan
+          <span class="count">250</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" /> Clean Beauty
+          <span class="count">190</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" /> Fragrance-Free
+          <span class="count">85</span>
+        </label>
+      </div>
+    </aside>
+
+    <!-- Products Area -->
+    <div class="shop-main">
+      <div class="shop-toolbar">
+        <span class="results-count">Showing <strong>1 – 12</strong> of <strong>480</strong> results</span>
+        <select class="sort-dropdown">
+          <option>Sort by: Featured</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Newest</option>
+          <option>Best Selling</option>
+          <option>Top Rated</option>
+        </select>
+      </div>
+
+      <div class="products-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-badge badge-bestseller">Bestseller</span>
+            <button class="product-wishlist">♡</button>
+            <span class="product-emoji">💄</span>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Glamour Glow</span>
+            <h3 class="product-name"><a href="product.html">Velvet Matte Lipstick — Rose Petal</a></h3>
+            <div class="product-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(2,847)</span>
+            </div>
+            <div class="product-price">
+              <span class="price-current">$24.00</span>
+            </div>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary btn-sm">Add to Bag 🛍️</button>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wishlist">♡</button>
+            <span class="product-emoji">🎨</span>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Petal Luxe</span>
+            <h3 class="product-name"><a href="product.html">Dreamy Eyeshadow Palette — Sunset Dreams</a></h3>
+            <div class="product-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(1,523)</span>
+            </div>
+            <div class="product-price">
+              <span class="price-current">$48.00</span>
+            </div>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary btn-sm">Add to Bag 🛍️</button>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-badge badge-sale">-30%</span>
+            <button class="product-wishlist">♡</button>
+            <span class="product-emoji">✨</span>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Glow Labs</span>
+            <h3 class="product-name"><a href="product.html">Dewy Glow Setting Spray</a></h3>
+            <div class="product-rating">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-count">(987)</span>
+            </div>
+            <div class="product-price">
+              <span class="price-current">$18.90</span>
+              <span class="price-original">$27.00</span>
+            </div>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary btn-sm">Add to Bag 🛍️</button>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-badge badge-limited">Limited</span>
+            <button class="product-wishlist">♡</button>
+            <span class="product-emoji">🌹</span>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Rose &amp; Bloom</span>
+            <h3 class="product-name"><a href="product.html">Silk Blush Duo — Cherry Blossom</a></h3>
+            <div class="product-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(2,104)</span>
+            </div>
+            <div class="product-price">
+              <span class="price-current">$32.00</span>
+            </div>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary btn-sm">Add to Bag 🛍️</button>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wishlist">♡</button>
+            <span class="product-emoji">🪞</span>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Glamour Glow</span>
+            <h3 class="product-name"><a href="product.html">Luminous Pressed Powder — Honey Glow</a></h3>
+            <div class="product-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(756)</span>
+            </div>
+            <div class="product-price">
+              <span class="price-current">$28.00</span>
+            </div>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary btn-sm">Add to Bag 🛍️</button>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-badge badge-sale">-25%</span>
+            <button class="product-wishlist">♡</button>
+            <span class="product-emoji">👄</span>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Petal Luxe</span>
+            <h3 class="product-name"><a href="product.html">Glossy Lip Oil — Strawberry Kiss</a></h3>
+            <div class="product-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(1,892)</span>
+            </div>
+            <div class="product-price">
+              <span class="price-current">$15.75</span>
+              <span class="price-original">$21.00</span>
+            </div>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary btn-sm">Add to Bag 🛍️</button>
+          </div>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-badge badge-bestseller">Bestseller</span>
+            <button class="product-wishlist">♡</button>
+            <span class="product-emoji">🖌️</span>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Bloom Beauty</span>
+            <h3 class="product-name"><a href="product.html">Ultra-Fine Brow Pencil — Soft Brown</a></h3>
+            <div class="product-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(3,201)</span>
+            </div>
+            <div class="product-price">
+              <span class="price-current">$14.00</span>
+            </div>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary btn-sm">Add to Bag 🛍️</button>
+          </div>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wishlist">♡</button>
+            <span class="product-emoji">🧴</span>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Glow Labs</span>
+            <h3 class="product-name"><a href="product.html">Hyaluronic Acid Serum — Glass Skin</a></h3>
+            <div class="product-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(1,456)</span>
+            </div>
+            <div class="product-price">
+              <span class="price-current">$36.00</span>
+            </div>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary btn-sm">Add to Bag 🛍️</button>
+          </div>
+        </div>
+
+        <!-- Product 9 -->
+        <div class="product-card">
+          <div class="product-image">
+            <button class="product-wishlist">♡</button>
+            <span class="product-emoji">💅</span>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Rose &amp; Bloom</span>
+            <h3 class="product-name"><a href="product.html">Floral Nail Lacquer Set — Garden Party</a></h3>
+            <div class="product-rating">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-count">(645)</span>
+            </div>
+            <div class="product-price">
+              <span class="price-current">$22.00</span>
+            </div>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary btn-sm">Add to Bag 🛍️</button>
+          </div>
+        </div>
+
+        <!-- Product 10 -->
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-badge badge-sale">-20%</span>
+            <button class="product-wishlist">♡</button>
+            <span class="product-emoji">🌺</span>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Petal Luxe</span>
+            <h3 class="product-name"><a href="product.html">Creamy Concealer — Fair Porcelain</a></h3>
+            <div class="product-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(2,310)</span>
+            </div>
+            <div class="product-price">
+              <span class="price-current">$17.60</span>
+              <span class="price-original">$22.00</span>
+            </div>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary btn-sm">Add to Bag 🛍️</button>
+          </div>
+        </div>
+
+        <!-- Product 11 -->
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-badge badge-limited">Limited</span>
+            <button class="product-wishlist">♡</button>
+            <span class="product-emoji">🎀</span>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Glamour Glow</span>
+            <h3 class="product-name"><a href="product.html">Spring Gift Set — Blooming Beauty Box</a></h3>
+            <div class="product-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(890)</span>
+            </div>
+            <div class="product-price">
+              <span class="price-current">$65.00</span>
+            </div>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary btn-sm">Add to Bag 🛍️</button>
+          </div>
+        </div>
+
+        <!-- Product 12 -->
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-badge badge-bestseller">Bestseller</span>
+            <button class="product-wishlist">♡</button>
+            <span class="product-emoji">🌙</span>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Glow Labs</span>
+            <h3 class="product-name"><a href="product.html">Overnight Recovery Mask — Beauty Sleep</a></h3>
+            <div class="product-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(1,678)</span>
+            </div>
+            <div class="product-price">
+              <span class="price-current">$34.00</span>
+            </div>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary btn-sm">Add to Bag 🛍️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Promo Banner ─── -->
+  <section class="promo-banner">
+    <h2 class="promo-title">Can't Decide? 🤔💖</h2>
+    <p class="promo-text">Take our Beauty Quiz and get personalized product recommendations!</p>
+    <a href="#" class="btn">Take the Quiz 💋</a>
+  </section>
+
+  <!-- ─── Footer ─── -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon">💄</span> Glamour Glow
+        </div>
+        <p>Your one‑stop destination for premium, cruelty‑free beauty products. Glow up, buttercup! 🌸</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon" title="Instagram">📸</a>
+          <a href="#" class="social-icon" title="TikTok">🎵</a>
+          <a href="#" class="social-icon" title="Pinterest">📌</a>
+          <a href="#" class="social-icon" title="Twitter">🐦</a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h4>Shop</h4>
+        <a href="shop.html">New Arrivals</a>
+        <a href="shop.html">Best Sellers</a>
+        <a href="shop.html">Lip Products</a>
+        <a href="shop.html">Eye Makeup</a>
+        <a href="shop.html">Face</a>
+        <a href="shop.html">Skincare</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Help</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQs</a>
+        <a href="faq.html">Shipping &amp; Returns</a>
+        <a href="#">Track Order</a>
+        <a href="profile.html">My Account</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Company</h4>
+        <a href="about.html">Our Story</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Glamour Glow. All rights reserved. Made with 💖</span>
+      <div class="payment-icons">
+        💳 🏦 🍎 💲
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

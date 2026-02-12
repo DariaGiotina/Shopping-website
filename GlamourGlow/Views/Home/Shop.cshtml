@@ -1,0 +1,157 @@
+@model GlamourGlow.ViewModels.Home.ShopViewModel
+@{
+    ViewData["Title"] = "Shop All Products";
+    ViewData["ActivePage"] = "Shop";
+}
+
+  <!-- ─── Page Hero ─── -->
+  <section class="page-hero">
+    <h1>Shop All Products 🛍️</h1>
+    <p>Discover your next beauty obsession from our curated collection.</p>
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">›</span>
+      <span>Shop</span>
+    </div>
+  </section>
+
+  <!-- ─── Shop Layout ─── -->
+  <div class="shop-layout">
+
+    <!-- Sidebar Filters -->
+    <aside class="shop-sidebar">
+      <div class="filter-section">
+        <h3>🏷️ Category</h3>
+        @if (Model.Categories.Any())
+        {
+          @foreach (var cat in Model.Categories)
+          {
+            <label class="filter-option">
+              <a asp-action="Shop" asp-route-category="@cat.Slug" style="text-decoration:none; color:inherit;">
+                @cat.Icon @cat.Name
+                <span class="count">@cat.Products.Count</span>
+              </a>
+            </label>
+          }
+        }
+      </div>
+
+      <div class="filter-section">
+        <h3>💰 Price Range</h3>
+        <div class="price-range">
+          <input type="text" placeholder="$0" />
+          <span>to</span>
+          <input type="text" placeholder="$100" />
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h3>🎨 Shade</h3>
+        <div class="color-swatches">
+          <div class="color-swatch active" style="background:#f4a0b5;" title="Pink"></div>
+          <div class="color-swatch" style="background:#c0392b;" title="Red"></div>
+          <div class="color-swatch" style="background:#e74c8e;" title="Berry"></div>
+          <div class="color-swatch" style="background:#d4a574;" title="Nude"></div>
+          <div class="color-swatch" style="background:#8e354a;" title="Plum"></div>
+          <div class="color-swatch" style="background:#e6b8af;" title="Peach"></div>
+          <div class="color-swatch" style="background:#b76e79;" title="Rose"></div>
+          <div class="color-swatch" style="background:#ff6b6b;" title="Coral"></div>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h3>⭐ Rating</h3>
+        <label class="filter-option">
+          <input type="checkbox" /> ★★★★★ &amp; up
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" /> ★★★★☆ &amp; up
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" /> ★★★☆☆ &amp; up
+        </label>
+      </div>
+    </aside>
+
+    <!-- Products Area -->
+    <div class="shop-main">
+      <div class="shop-toolbar">
+        <span class="results-count">Showing <strong>@Model.Products.Count</strong> products (from database)</span>
+        <select class="sort-dropdown" onchange="window.location.href='@Url.Action("Shop", "Home")?sort='+this.value+'@(Model.SelectedCategory != null ? "&category=" + Model.SelectedCategory : "")'">
+          <option value="">Sort by: Featured</option>
+          <option value="price_asc" selected="@(Model.SelectedSort == "price_asc")">Price: Low to High</option>
+          <option value="price_desc" selected="@(Model.SelectedSort == "price_desc")">Price: High to Low</option>
+          <option value="newest" selected="@(Model.SelectedSort == "newest")">Newest</option>
+          <option value="rating" selected="@(Model.SelectedSort == "rating")">Top Rated</option>
+        </select>
+      </div>
+
+      <div class="products-grid">
+        @foreach (var product in Model.Products)
+        {
+          var currentPrice = product.DiscountPrice ?? product.Price;
+          var originalPrice = product.DiscountPrice.HasValue ? product.Price : (decimal?)null;
+          <div class="product-card">
+            <div class="product-image">
+              @if (product.IsBestseller)
+              {
+                <span class="product-badge badge-bestseller">Bestseller</span>
+              }
+              else if (product.IsNew)
+              {
+                <span class="product-badge badge-new">New</span>
+              }
+              else if (product.IsLimited)
+              {
+                <span class="product-badge badge-limited">Limited</span>
+              }
+              else if (product.SalePercentage > 0)
+              {
+                <span class="product-badge badge-sale">-@(product.SalePercentage)%</span>
+              }
+              <form asp-action="AddToWishlist" method="post" style="display:inline;">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="productSlug" value="@product.Slug" />
+                <button type="submit" class="product-wishlist">♡</button>
+              </form>
+              <span class="product-emoji">@product.Emoji</span>
+            </div>
+            <div class="product-info">
+              <span class="product-brand">@product.Brand</span>
+              <h3 class="product-name"><a asp-action="Product" asp-route-slug="@product.Slug">@product.Name</a></h3>
+              <div class="product-rating">
+                <span class="stars">@(new string('★', (int)Math.Round(product.Rating)))@(product.Rating < 5 ? new string('☆', 5 - (int)Math.Round(product.Rating)) : "")</span>
+                <span class="rating-count">(@product.ReviewCount.ToString("N0"))</span>
+              </div>
+              <div class="product-price">
+                <span class="price-current">$@currentPrice.ToString("F2")</span>
+                @if (originalPrice.HasValue)
+                {
+                  <span class="price-original">$@originalPrice.Value.ToString("F2")</span>
+                }
+              </div>
+            </div>
+            <div class="product-actions">
+              <form asp-action="AddToCart" method="post" style="display:inline;">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="productSlug" value="@product.Slug" />
+                <input type="hidden" name="quantity" value="1" />
+                @if (product.Shade != null)
+                {
+                  <input type="hidden" name="shade" value="@product.Shade" />
+                }
+                <button type="submit" class="btn btn-primary btn-sm">Add to Bag 🛍️</button>
+              </form>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Promo Banner ─── -->
+  <section class="promo-banner">
+    <h2 class="promo-title">Can't Decide? 🤔💖</h2>
+    <p class="promo-text">Take our Beauty Quiz and get personalized product recommendations!</p>
+    <a href="#" class="btn">Take the Quiz 💋</a>
+  </section>

@@ -1,0 +1,224 @@
+@model GlamourGlow.ViewModels.Home.ProductDetailsViewModel
+@{
+  ViewData["Title"] = Model.Product.Name;
+    ViewData["ActivePage"] = "Shop";
+  var product = Model.Product;
+  var currentPrice = product.DiscountPrice ?? product.Price;
+  var originalPrice = product.DiscountPrice.HasValue ? product.Price : (decimal?)null;
+}
+
+  <!-- ─── Breadcrumb ─── -->
+  <section class="page-hero" style="padding: 30px 40px;">
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">›</span>
+      <a href="/Home/Shop">Shop</a>
+      <span class="sep">›</span>
+      <span>@product.Name</span>
+    </div>
+  </section>
+
+  <!-- ─── Product Detail (from DB) ─── -->
+  <section class="section" style="background: var(--white); padding-top: 30px;">
+    <div class="container">
+      <div class="product-detail-grid">
+        <!-- Product Images -->
+        <div class="product-gallery">
+          <div class="gallery-main">
+            @if (product.IsBestseller)
+            {
+              <span class="product-badge badge-bestseller">Bestseller</span>
+            }
+            else if (product.IsNew)
+            {
+              <span class="product-badge badge-new">New</span>
+            }
+            else if (product.IsLimited)
+            {
+              <span class="product-badge badge-limited">Limited</span>
+            }
+            else if (product.SalePercentage > 0)
+            {
+              <span class="product-badge badge-sale">-@(product.SalePercentage)%</span>
+            }
+            <span class="gallery-emoji">@product.Emoji</span>
+          </div>
+          <div class="gallery-thumbs">
+            <div class="gallery-thumb active">@product.Emoji</div>
+            <div class="gallery-thumb">💋</div>
+            <div class="gallery-thumb">🌸</div>
+            <div class="gallery-thumb">✨</div>
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-detail-info">
+          <span class="product-brand">@product.Brand</span>
+          <h1 class="product-detail-title">@product.Name</h1>
+          
+          <div class="product-rating" style="margin-bottom: 16px;">
+            <span class="stars">@(new string('★', (int)Math.Round(product.Rating)))@(product.Rating < 5 ? new string('☆', 5 - (int)Math.Round(product.Rating)) : "")</span>
+            <span class="rating-count">(@product.ReviewCount.ToString("N0") reviews)</span>
+          </div>
+
+          <div class="product-detail-price">
+            <span class="price-current" style="font-size: 1.8rem;">$@currentPrice.ToString("F2")</span>
+            @if (originalPrice.HasValue)
+            {
+              <span class="price-original" style="font-size: 1.2rem;">$@originalPrice.Value.ToString("F2")</span>
+            }
+          </div>
+
+          <p class="product-description">
+            @product.Description
+          </p>
+
+          <p style="color: #666; margin-bottom: 16px;">
+            📦 In Stock: @product.StockQuantity units available
+          </p>
+
+          @if (product.Shade != null)
+          {
+            <div class="product-detail-section">
+              <h3>🎨 Shade: @product.Shade</h3>
+              <div class="shade-options">
+                <div class="shade-option active" style="background: #f4a0b5;" title="@product.Shade"></div>
+                <div class="shade-option" style="background: #c0392b;" title="Red Velvet"></div>
+                <div class="shade-option" style="background: #e74c8e;" title="Berry Bliss"></div>
+                <div class="shade-option" style="background: #d4a574;" title="Nude Latte"></div>
+              </div>
+            </div>
+          }
+
+          <form asp-action="AddToCart" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="productSlug" value="@product.Slug" />
+            @if (product.Shade != null)
+            {
+              <input type="hidden" name="shade" value="@product.Shade" />
+            }
+
+            <div class="product-detail-section">
+              <h3>📦 Quantity</h3>
+              <div class="quantity-selector">
+                <button type="button" class="qty-btn" onclick="this.nextElementSibling.stepDown()">−</button>
+                <input type="number" name="quantity" value="1" min="1" max="@product.StockQuantity" class="qty-input" />
+                <button type="button" class="qty-btn" onclick="this.previousElementSibling.stepUp()">+</button>
+              </div>
+            </div>
+
+            <div class="product-detail-actions">
+              <button type="submit" class="btn btn-primary">Add to Bag 🛍️</button>
+            </div>
+          </form>
+          
+          <form asp-action="AddToWishlist" method="post" style="display:inline;">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="productSlug" value="@product.Slug" />
+            <button type="submit" class="btn btn-secondary">♡ Wishlist</button>
+          </form>
+
+          <div class="product-features" style="margin-top: 16px;">
+            <div class="feature-tag">🐰 Cruelty-Free</div>
+            <div class="feature-tag">🌿 Vegan</div>
+            <div class="feature-tag">✨ Long-Wearing</div>
+            <div class="feature-tag">💧 Hydrating</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Tabs with Reviews from DB -->
+      <div class="product-tabs">
+        <div class="tabs-header">
+          <button class="tab-btn active">Description</button>
+          <button class="tab-btn">Reviews (@product.Reviews.Count)</button>
+        </div>
+        <div class="tab-content">
+          <h3>Product Details</h3>
+          <p>@product.Description</p>
+
+          @if (product.Reviews.Any())
+          {
+            <h3 style="margin-top: 30px;">Customer Reviews</h3>
+            @foreach (var review in product.Reviews)
+            {
+              <div style="border: 1px solid #eee; border-radius: 12px; padding: 16px; margin-bottom: 12px;">
+                <div class="product-rating">
+                  <span class="stars">@(new string('★', review.Rating))@(new string('☆', 5 - review.Rating))</span>
+                  <strong>@review.Title</strong>
+                </div>
+                <p>@review.Body</p>
+                <small style="color: #999;">By @(review.User?.FirstName ?? "Anonymous") — @review.CreatedAt.ToString("MMM dd, yyyy")</small>
+              </div>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Related Products (from DB) ─── -->
+  @if (Model.RelatedProducts.Any())
+  {
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">💕 You May Also Like</span>
+          <h2 class="section-title">Related Products</h2>
+        </div>
+
+        <div class="products-grid">
+          @foreach (var rp in Model.RelatedProducts)
+          {
+            var relatedPrice = rp.DiscountPrice ?? rp.Price;
+            var relatedOriginalPrice = rp.DiscountPrice.HasValue ? rp.Price : (decimal?)null;
+            <div class="product-card">
+              <div class="product-image">
+                @if (rp.IsBestseller)
+                {
+                  <span class="product-badge badge-bestseller">Bestseller</span>
+                }
+                else if (rp.IsNew)
+                {
+                  <span class="product-badge badge-new">New</span>
+                }
+                else if (rp.IsLimited)
+                {
+                  <span class="product-badge badge-limited">Limited</span>
+                }
+                else if (rp.SalePercentage > 0)
+                {
+                  <span class="product-badge badge-sale">-@(rp.SalePercentage)%</span>
+                }
+                <button class="product-wishlist">♡</button>
+                <span class="product-emoji">@rp.Emoji</span>
+              </div>
+              <div class="product-info">
+                <span class="product-brand">@rp.Brand</span>
+                <h3 class="product-name"><a asp-action="Product" asp-route-slug="@rp.Slug">@rp.Name</a></h3>
+                <div class="product-rating">
+                  <span class="stars">@(new string('★', (int)Math.Round(rp.Rating)))@(rp.Rating < 5 ? new string('☆', 5 - (int)Math.Round(rp.Rating)) : "")</span>
+                  <span class="rating-count">(@rp.ReviewCount.ToString("N0"))</span>
+                </div>
+                <div class="product-price">
+                  <span class="price-current">$@relatedPrice.ToString("F2")</span>
+                  @if (relatedOriginalPrice.HasValue)
+                  {
+                    <span class="price-original">$@relatedOriginalPrice.Value.ToString("F2")</span>
+                  }
+                </div>
+              </div>
+              <div class="product-actions">
+                <form asp-action="AddToCart" method="post" style="display:inline;">
+                  @Html.AntiForgeryToken()
+                  <input type="hidden" name="productSlug" value="@rp.Slug" />
+                  <input type="hidden" name="quantity" value="1" />
+                  <button type="submit" class="btn btn-primary btn-sm">Add to Bag 🛍️</button>
+                </form>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  }

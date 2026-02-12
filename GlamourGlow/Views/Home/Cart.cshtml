@@ -1,0 +1,150 @@
+@model GlamourGlow.ViewModels.Home.CartPageViewModel
+@{
+    ViewData["Title"] = "Shopping Cart";
+    ViewData["ActivePage"] = "";
+}
+  @if (TempData["OrderError"] != null)
+  {
+    <div style="background:#fee2e2;color:#991b1b;padding:16px 24px;margin:0;font-weight:600;text-align:center;">
+      @TempData["OrderError"]
+    </div>
+  }
+  @if (TempData["CartError"] != null)
+  {
+    <div style="background:#fee2e2;color:#991b1b;padding:16px 24px;margin:0;font-weight:600;text-align:center;">
+      @TempData["CartError"]
+    </div>
+  }
+  <!-- ─── Page Hero ─── -->
+  <section class="page-hero">
+    <h1>Shopping Cart 🛒</h1>
+    <p>Review your items and proceed to checkout when you're ready!</p>
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">›</span>
+      <span>Cart</span>
+    </div>
+  </section>
+
+  <!-- ─── Cart Content (from DB) ─── -->
+  <section class="section" style="background: var(--white);">
+    <div class="container">
+      @if (!Model.Items.Any())
+      {
+        <div style="text-align: center; padding: 60px 0;">
+          <h2>Your cart is empty 🛒</h2>
+          <p>Looks like you haven't added any products yet.</p>
+          <a href="/Home/Shop" class="btn btn-primary" style="margin-top: 16px;">Start Shopping 🛍️</a>
+        </div>
+      }
+      else
+      {
+        <div class="cart-layout">
+          <!-- Cart Items -->
+          <div class="cart-items">
+            <div class="cart-header-row">
+              <span>Product</span>
+              <span>Price</span>
+              <span>Quantity</span>
+              <span>Total</span>
+              <span></span>
+            </div>
+
+            @foreach (var item in Model.Items)
+            {
+              var currentPrice = item.Product!.DiscountPrice ?? item.Product.Price;
+              <div class="cart-item">
+                <div class="cart-item-product">
+                  <div class="cart-item-image">@item.Product!.Emoji</div>
+                  <div class="cart-item-details">
+                    <span class="product-brand">@item.Product.Brand</span>
+                    <h3><a asp-action="Product" asp-route-slug="@item.Product.Slug">@item.Product.Name</a></h3>
+                    @if (item.ShadeSelected != null)
+                    {
+                      <span class="cart-item-shade">Shade: @item.ShadeSelected</span>
+                    }
+                  </div>
+                </div>
+                <div class="cart-item-price">$@currentPrice.ToString("F2")</div>
+                <div class="cart-item-qty">
+                  <form asp-action="UpdateCartQuantity" method="post" style="display:inline;">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="productSlug" value="@item.Product.Slug" />
+                    <div class="quantity-selector">
+                      <button type="submit" name="quantity" value="@(item.Quantity - 1)" class="qty-btn" @(item.Quantity <= 1 ? "disabled" : "")>−</button>
+                      <input type="number" value="@item.Quantity" min="1" max="10" class="qty-input" readonly />
+                      <button type="submit" name="quantity" value="@(item.Quantity + 1)" class="qty-btn">+</button>
+                    </div>
+                  </form>
+                </div>
+                <div class="cart-item-total">$@((currentPrice * item.Quantity).ToString("F2"))</div>
+                <form asp-action="RemoveFromCart" method="post" style="display:inline;">
+                  @Html.AntiForgeryToken()
+                  <input type="hidden" name="productSlug" value="@item.Product.Slug" />
+                  <button type="submit" class="cart-item-remove" title="Remove">✕</button>
+                </form>
+              </div>
+            }
+          </div>
+
+          <!-- Cart Summary -->
+          <div class="cart-summary">
+            <h2>Order Summary 📋</h2>
+            <div class="summary-row">
+              <span>Subtotal (@Model.TotalItems items)</span>
+              <span>$@Model.Subtotal.ToString("F2")</span>
+            </div>
+            @if (Model.DiscountAmount > 0)
+            {
+              <div class="summary-row">
+                <span>Coupon @Model.AppliedCouponCode</span>
+                <span>−$@Model.DiscountAmount.ToString("F2")</span>
+              </div>
+            }
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span class="@(Model.Shipping == 0 ? "free-shipping" : "")">@(Model.Shipping == 0 ? "FREE 🎉" : "$" + Model.Shipping.ToString("F2"))</span>
+            </div>
+            <div class="summary-row">
+              <span>Estimated Tax</span>
+              <span>$@Model.Tax.ToString("F2")</span>
+            </div>
+
+            <form asp-action="ApplyCoupon" method="post" class="coupon-form">
+              @Html.AntiForgeryToken()
+              <input type="text" name="code" placeholder="Coupon code..." />
+              <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+            </form>
+            @if (TempData["CouponMessage"] != null)
+            {
+              <p style="color: green; font-size: 0.9rem;">@TempData["CouponMessage"]</p>
+            }
+            @if (TempData["CouponError"] != null)
+            {
+              <p style="color: red; font-size: 0.9rem;">@TempData["CouponError"]</p>
+            }
+
+            <div class="summary-row summary-total">
+              <span>Total</span>
+              <span>$@Model.Total.ToString("F2")</span>
+            </div>
+
+            <form asp-action="PlaceOrder" asp-controller="Home" method="post" style="margin-top: 16px;">
+              @Html.AntiForgeryToken()
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Proceed to Checkout 💳
+              </button>
+            </form>
+
+            <a href="/Home/Shop" class="continue-shopping">← Continue Shopping</a>
+
+            <div class="cart-benefits">
+              <div class="cart-benefit">🚚 Free shipping on orders over $50</div>
+              <div class="cart-benefit">🔄 30-day free returns</div>
+              <div class="cart-benefit">🔒 Secure checkout</div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </section>

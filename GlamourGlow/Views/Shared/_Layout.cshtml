@@ -1,0 +1,142 @@
+﻿@inject GlamourGlow.Services.Interfaces.INavigationService NavigationService
+@{
+  var navigation = await NavigationService.GetLayoutAsync(User);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💄</text></svg>" />
+</head>
+<body>
+
+  <!-- ─── Announcement Bar ─── -->
+  <div class="announcement-bar">
+    🎀 FREE SHIPPING on orders over $50 <span>|</span> 💝 Use code <strong>GLOW20</strong> for 20% off your first order! <span>|</span> ✨ New arrivals just dropped!
+  </div>
+
+  <!-- ─── Header ─── -->
+  <header class="header">
+    <nav class="nav-container">
+      <a href="/" class="logo">
+        <span class="logo-icon">💄</span> Glamour Glow
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="/" class="@(ViewData["ActivePage"]?.ToString() == "Home" ? "active" : "")">Home</a></li>
+        <li><a href="/Home/Shop" class="@(ViewData["ActivePage"]?.ToString() == "Shop" ? "active" : "")">Shop</a></li>
+        <li><a href="/Home/About" class="@(ViewData["ActivePage"]?.ToString() == "About" ? "active" : "")">About</a></li>
+        <li><a href="/Home/Contact" class="@(ViewData["ActivePage"]?.ToString() == "Contact" ? "active" : "")">Contact</a></li>
+        <li><a href="/Home/Faq" class="@(ViewData["ActivePage"]?.ToString() == "FAQ" ? "active" : "")">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button title="Search" type="button">🔍</button>
+        <a asp-controller="Home" asp-action="Wishlist" title="Wishlist">♡</a>
+        <a asp-controller="Home" asp-action="Cart" title="Cart" style="position:relative;">
+          🛒 @if (navigation.CartCount > 0) { <span class="cart-count">@navigation.CartCount</span> }
+        </a>
+        @if (navigation.IsAuthenticated)
+        {
+          if (navigation.IsAdmin)
+          {
+            <a asp-controller="Products" asp-action="Index" class="nav-auth-link nav-auth-strong">Admin</a>
+          }
+
+          <div class="user-menu">
+            <a asp-controller="Home" asp-action="Profile" class="user-info" title="My Profile">
+              @if (!string.IsNullOrWhiteSpace(navigation.ProfileImageUrl))
+              {
+                <img src="@navigation.ProfileImageUrl" alt="@navigation.FullName" class="user-avatar-sm user-avatar-photo" />
+              }
+              else
+              {
+                <span class="user-avatar-sm">@navigation.AvatarText</span>
+              }
+              <span class="user-details">
+                <span class="user-name">@navigation.FullName</span>
+                <span class="user-email">@navigation.Email</span>
+              </span>
+            </a>
+            <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+              @Html.AntiForgeryToken()
+              <button type="submit" class="logout-link">Log out</button>
+            </form>
+          </div>
+        }
+        else
+        {
+          <div class="auth-links">
+            <a asp-controller="Account" asp-action="Login" class="nav-auth-link">Log In</a>
+            <a asp-controller="Account" asp-action="Register" class="nav-auth-link nav-auth-strong">Register</a>
+          </div>
+        }
+      </div>
+
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  @RenderBody()
+
+  <!-- ─── Footer ─── -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon">💄</span> Glamour Glow
+        </div>
+        <p>Your one‑stop destination for premium, cruelty‑free beauty products. Glow up, buttercup! 🌸</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon" title="Instagram">📸</a>
+          <a href="#" class="social-icon" title="TikTok">🎵</a>
+          <a href="#" class="social-icon" title="Pinterest">📌</a>
+          <a href="#" class="social-icon" title="Twitter">🐦</a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h4>Shop</h4>
+        <a href="/Home/Shop">New Arrivals</a>
+        <a href="/Home/Shop">Best Sellers</a>
+        <a href="/Home/Shop">Lip Products</a>
+        <a href="/Home/Shop">Eye Makeup</a>
+        <a href="/Home/Shop">Face</a>
+        <a href="/Home/Shop">Skincare</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Help</h4>
+        <a href="/Home/Contact">Contact Us</a>
+        <a href="/Home/Faq">FAQs</a>
+        <a href="/Home/Faq">Shipping &amp; Returns</a>
+        <a href="#">Track Order</a>
+        <a href="/Home/Profile">My Account</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Company</h4>
+        <a href="/Home/About">Our Story</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Glamour Glow. All rights reserved. Made with 💖</span>
+      <div class="payment-icons">
+        💳 🏦 🍎 💲
+      </div>
+    </div>
+  </footer>
+
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
